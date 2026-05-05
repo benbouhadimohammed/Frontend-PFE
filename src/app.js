@@ -10,7 +10,7 @@ const adminroutes = require("./routes/adminroutes");
 const annonceroutes = require("./routes/annonceroutes");
 const userroutes = require("./routes/userroutes");
 app.use(cors({
-  origin: 'http://localhost:5174', // ← port de ton frontend
+  origin: 'http://localhost:5173',
   credentials: true,
 }));
 

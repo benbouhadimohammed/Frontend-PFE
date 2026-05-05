@@ -43,5 +43,4 @@ const adminMiddleware = (req, res, next) => {
   }
 };
 
-module.exports = adminMiddleware;
-module.exports = authMiddleware;
+module.exports = { authMiddleware, adminMiddleware };

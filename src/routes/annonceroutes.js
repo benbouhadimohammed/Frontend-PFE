@@ -7,7 +7,7 @@ const {
   editAnnonce,
   removeAnnonce,
 } = require("../controllers/annoncecontroller");
-const authMiddleware = require("../middleware/authmiddleware");
+const { authMiddleware } = require("../middleware/authmiddleware");
 
 // Routes publiques (sans token)
 router.get("/listerAnnonces", listerAnnonces);

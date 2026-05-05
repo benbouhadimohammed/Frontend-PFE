@@ -3,18 +3,21 @@ const express = require('express');
 const cors = require('cors');
 const app = express();
 const PORT = process.env.PORT || 3000;
-const JWT= process.env.JWT_SECRET;
 const pool = require("./config/db");
 const authroutes = require("./routes/authroutes");
 const adminroutes = require("./routes/adminroutes");
 const forumRoutes = require("./routes/forumRoutes");
+const annonceroutes = require("./routes/annonceroutes");
+const userroutes = require("./routes/userroutes");
+
+app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
 app.use(express.json());
 
-
-
-app.use("/api/forum", forumRoutes);
-app.use("/api", adminroutes);
 app.use("/api/auth", authroutes);
+app.use("/api/admin", adminroutes);
+app.use("/api/forum", forumRoutes);
+app.use("/api/annonces", annonceroutes);
+app.use("/api/users", userroutes);
 
 
 app.get('/', (req, res) => {

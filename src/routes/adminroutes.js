@@ -1,7 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const authMiddleware = require("../middleware/authmiddleware");
-const adminMiddleware = require("../middleware/authmiddleware");
+const { authMiddleware, adminMiddleware } = require("../middleware/authmiddleware");
 const {
   getStats,
   getAllUsers,
