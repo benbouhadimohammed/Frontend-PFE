@@ -41,4 +41,30 @@ export const ajouterCommentaire = (sujetId, contenu) =>
 export const supprimerCommentaire = (sujetId, commentaireId) =>
   api.delete(`/forum/${sujetId}/commentaires/${commentaireId}`);
 
+// ── Profil utilisateur ────────────────────────────────────
+export const getProfile = () => api.get('/users/profile');
+
+export const updateProfile = (data) => api.put('/users/profile', data);
+
+export const uploadPhoto = (formData) =>
+  api.post('/users/profile/upload-photo', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+
+export const changePassword = (data) => api.put('/users/profile/password', data);
+
+export const getMesAnnonces = () => api.get('/users/profile/annonces');
+export const supprimerMonAnnonce = (id) => api.delete(`/users/profile/annonces/${id}`);
+
+export const getMesPosts = () => api.get('/users/profile/posts');
+export const supprimerMonPost = (id) => api.delete(`/users/profile/posts/${id}`);
+
+export const getMesFavoris = () => api.get('/users/profile/favoris');
+export const supprimerFavori = (id) => api.delete(`/users/profile/favoris/${id}`);
+
+export const getMesNotifications = () => api.get('/users/profile/notifications');
+export const marquerNotificationsLues = () => api.put('/users/profile/notifications/read');
+
+export const deleteAccount = () => api.delete('/users/profile');
+
 export default api;
