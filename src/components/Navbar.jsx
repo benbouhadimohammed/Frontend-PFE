@@ -70,14 +70,26 @@ export default function Navbar() {
           {/* Desktop auth */}
           <div className="hidden md:flex items-center gap-3">
             {isLoggedIn ? (
-              <button
-                onClick={handleLogout}
-                className={`text-sm font-medium transition-colors duration-200 ${
-                  isScrolled ? 'text-gray-700 hover:text-blue-500' : 'text-white hover:text-blue-200'
-                }`}
-              >
-                Se déconnecter
-              </button>
+              <>
+                <Link
+                  to="/profil"
+                  className={`text-sm font-medium transition-colors duration-200 ${
+                    location.pathname === '/profil'
+                      ? 'text-blue-500 font-bold'
+                      : isScrolled ? 'text-gray-700 hover:text-blue-500' : 'text-white hover:text-blue-200'
+                  }`}
+                >
+                  Mon profil
+                </Link>
+                <button
+                  onClick={handleLogout}
+                  className={`text-sm font-medium transition-colors duration-200 ${
+                    isScrolled ? 'text-gray-700 hover:text-blue-500' : 'text-white hover:text-blue-200'
+                  }`}
+                >
+                  Se déconnecter
+                </button>
+              </>
             ) : (
               <>
                 <Link
@@ -127,9 +139,14 @@ export default function Navbar() {
                 ))}
                 <div className="pt-2 border-t border-gray-100 flex flex-col gap-2">
                   {isLoggedIn ? (
-                    <button onClick={handleLogout} className="py-2 px-3 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg text-left">
-                      Se déconnecter
-                    </button>
+                    <>
+                      <Link to="/profil" onClick={() => setIsOpen(false)} className="py-2 px-3 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-lg">
+                        Mon profil
+                      </Link>
+                      <button onClick={handleLogout} className="py-2 px-3 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg text-left">
+                        Se déconnecter
+                      </button>
+                    </>
                   ) : (
                     <>
                       <Link to="/login" onClick={() => setIsOpen(false)} className="py-2 px-3 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-lg">
