@@ -37,3 +37,25 @@ CREATE TABLE forum_commentaires (
   est_supprime    BOOLEAN   NOT NULL DEFAULT FALSE,
   date_publication TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Migration profil utilisateur
+ALTER TABLE users ADD COLUMN IF NOT EXISTS telephone VARCHAR(20);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS bio TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS photo_profil VARCHAR(500);
+
+CREATE TABLE IF NOT EXISTS favoris (
+  id_favori  SERIAL PRIMARY KEY,
+  id_user    INT NOT NULL REFERENCES users(id_user) ON DELETE CASCADE,
+  id_annonce INT NOT NULL REFERENCES annonces(id_annonce) ON DELETE CASCADE,
+  date_ajout TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE(id_user, id_annonce)
+);
+
+CREATE TABLE IF NOT EXISTS notifications (
+  id_notification SERIAL PRIMARY KEY,
+  id_user         INT          NOT NULL REFERENCES users(id_user) ON DELETE CASCADE,
+  type            VARCHAR(50)  NOT NULL,
+  message         TEXT         NOT NULL,
+  lu              BOOLEAN      NOT NULL DEFAULT FALSE,
+  date_creation   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

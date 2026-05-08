@@ -99,6 +99,22 @@ async function softDeleteCommentaireDb(id) {
   return result.rows[0] ?? null;
 }
 
+async function getPostsByUserDb(id_user) {
+  const result = await pool.query(
+    `SELECT * FROM forum_post WHERE id_user=$1 ORDER BY date_creation DESC`,
+    [id_user]
+  );
+  return result.rows;
+}
+
+async function deletePostByUserDb(id_forum, id_user) {
+  const result = await pool.query(
+    `DELETE FROM forum_post WHERE id_forum=$1 AND id_user=$2 RETURNING *`,
+    [id_forum, id_user]
+  );
+  return result.rows[0] ?? null;
+}
+
 module.exports = {
   createSujetDb,
   getAllSujetsDb,
@@ -110,4 +126,6 @@ module.exports = {
   getCommentairesByPostDb,
   getCommentaireByIdDb,
   softDeleteCommentaireDb,
+  getPostsByUserDb,
+  deletePostByUserDb,
 };

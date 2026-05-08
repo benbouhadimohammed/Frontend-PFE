@@ -23,5 +23,42 @@ const createUser = async (nom, email, hashedPassword) => {
     console.error("❌ Error:", error);
   }
 };
-module.exports = { findUserByEmail, createUser };
+const getUserById = async (id) => {
+  const result = await pool.query(
+    `SELECT id_user, nom, email, mot_de_passe, role, type_user,
+            telephone, bio, photo_profil, date_inscription
+     FROM users WHERE id_user = $1`,
+    [id]
+  );
+  return result.rows[0];
+};
+
+const updateUser = async (id, nom, email, telephone, bio) => {
+  const result = await pool.query(
+    `UPDATE users SET nom=$1, email=$2, telephone=$3, bio=$4
+     WHERE id_user=$5
+     RETURNING id_user, nom, email, role, type_user, telephone, bio, photo_profil`,
+    [nom, email, telephone || null, bio || null, id]
+  );
+  return result.rows[0];
+};
+
+const updatePhoto = async (id, photo_profil) => {
+  const result = await pool.query(
+    `UPDATE users SET photo_profil=$1 WHERE id_user=$2
+     RETURNING id_user, nom, email, photo_profil`,
+    [photo_profil, id]
+  );
+  return result.rows[0];
+};
+
+const updatePassword = async (id, hashedPassword) => {
+  await pool.query('UPDATE users SET mot_de_passe = $1 WHERE id_user = $2', [hashedPassword, id]);
+};
+
+const deleteUser = async (id) => {
+  await pool.query('DELETE FROM users WHERE id_user = $1', [id]);
+};
+
+module.exports = { findUserByEmail, createUser, getUserById, updateUser, updatePhoto, updatePassword, deleteUser };
 

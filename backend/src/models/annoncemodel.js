@@ -57,10 +57,19 @@ const getAnnonceById = async (id_annonce) => {
   return result.rows[0];
 };
 
+const getAnnoncesByUser = async (id_user) => {
+  const result = await pool.query(
+    'SELECT * FROM annonces WHERE id_user=$1 ORDER BY date_publication DESC',
+    [id_user]
+  );
+  return result.rows;
+};
+
 module.exports = {
   createAnnonce,
   deleteAnnonce,
   updateAnnonce,
   getAllAnnonces,
-  getAnnonceById
+  getAnnonceById,
+  getAnnoncesByUser,
 }; 
