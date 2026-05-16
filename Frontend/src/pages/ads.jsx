@@ -20,32 +20,44 @@ const typesOptions = [
 const formatPrix = (p) => p >= 1000 ? `${Math.round(p / 1000)}k DZD` : `${p} DZD`
 
 const typeColors = {
-  'Plomberie':     'bg-blue-100 text-blue-700',
+  'Plomberie':     'bg-teal-100 text-teal-700',
   'Électricité':   'bg-yellow-100 text-yellow-700',
   'Peinture':      'bg-pink-100 text-pink-700',
-  'Maçonnerie':    'bg-purple-100 text-purple-700',
+  'Maçonnerie':    'bg-slate-100 text-slate-600',
   'Menuiserie':    'bg-green-100 text-green-700',
   'Climatisation': 'bg-cyan-100 text-cyan-700',
 }
 
 // ─── Card ─────────────────────────────────────────────────────────────────────
 
+const TYPE_GRADIENTS = {
+  'Plomberie':     'from-teal-400 to-cyan-500',
+  'Électricité':   'from-yellow-400 to-orange-400',
+  'Peinture':      'from-pink-400 to-rose-500',
+  'Maçonnerie':    'from-slate-400 to-gray-500',
+  'Menuiserie':    'from-amber-400 to-yellow-500',
+  'Climatisation': 'from-cyan-400 to-blue-500',
+}
+
+const formatDate = (iso) => {
+  if (!iso) return ''
+  return new Date(iso).toLocaleDateString('fr-DZ', { day: 'numeric', month: 'short', year: 'numeric' })
+}
+
 function AnnonceCard({ annonce, index }) {
   const navigate = useNavigate()
+  const gradient = TYPE_GRADIENTS[annonce.type_travail] || 'from-[#047857] to-[#10B981]'
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.07 }}
-      onClick={() => navigate(`/annonces/${annonce.id}`)}
+      onClick={() => navigate(`/annonces/${annonce.id_annonce}`)}
       className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 cursor-pointer group hover:-translate-y-1 hover:shadow-lg transition-all duration-200"
     >
-      {/* Image */}
-      <div className="relative h-48 overflow-hidden">
-        <img
-          src={annonce.img} alt={annonce.titre}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-        />
+      {/* Image / placeholder */}
+      <div className={`relative h-40 bg-gradient-to-br ${gradient} flex items-center justify-center`}>
+        <span className="material-symbols-outlined text-white/40 text-6xl">home_repair_service</span>
         <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-bold tracking-widest text-gray-800 uppercase">
           {annonce.type_travail}
         </div>
@@ -55,16 +67,16 @@ function AnnonceCard({ annonce, index }) {
       <div className="p-4">
         <div className="flex justify-between items-start gap-2 mb-2">
           <h3 className="font-bold text-gray-900 text-sm leading-snug line-clamp-2">{annonce.titre}</h3>
-          <span className="text-blue-600 font-bold text-sm whitespace-nowrap">{formatPrix(annonce.prix)}</span>
+          <span className="text-[#047857] font-bold text-sm whitespace-nowrap">{formatPrix(annonce.prix)}</span>
         </div>
 
         <div className="flex items-center gap-3 text-xs text-gray-400 mb-4">
           <span className="flex items-center gap-1">
-            <MapPin className="h-3 w-3" />{annonce.wilaya}, DZ
+            <MapPin className="h-3 w-3" />{annonce.wilaya}
           </span>
           <span>•</span>
           <span className="flex items-center gap-1">
-            <Calendar className="h-3 w-3" />{annonce.date}
+            <Calendar className="h-3 w-3" />{formatDate(annonce.date_publication)}
           </span>
         </div>
 
@@ -72,7 +84,7 @@ function AnnonceCard({ annonce, index }) {
           <span className={`text-xs font-semibold px-3 py-1 rounded-full ${typeColors[annonce.type_travail] || 'bg-gray-100 text-gray-600'}`}>
             {annonce.type_travail}
           </span>
-          <span className="text-xs font-bold text-blue-600 tracking-wide flex items-center gap-1 group-hover:gap-2 transition-all">
+          <span className="text-xs font-bold text-[#047857] tracking-wide flex items-center gap-1 group-hover:gap-2 transition-all">
             DÉTAILS <ArrowRight className="h-3 w-3" />
           </span>
         </div>
@@ -87,7 +99,7 @@ function Sidebar({ selectedWilaya, setSelectedWilaya, selectedTypes, toggleType,
   return (
     <aside className="w-64 shrink-0 bg-white rounded-2xl p-6 shadow-sm border border-gray-100 h-fit sticky top-20">
       <div className="flex items-center gap-2 mb-5">
-        <SlidersHorizontal className="h-4 w-4 text-blue-600" />
+        <SlidersHorizontal className="h-4 w-4 text-[#047857]" />
         <span className="font-bold text-gray-900">Filters</span>
       </div>
 
@@ -99,7 +111,7 @@ function Sidebar({ selectedWilaya, setSelectedWilaya, selectedTypes, toggleType,
           <select
             value={selectedWilaya}
             onChange={e => setSelectedWilaya(e.target.value)}
-            className="w-full pl-9 pr-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-sm text-gray-800 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer"
+            className="w-full pl-9 pr-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-sm text-gray-800 appearance-none focus:outline-none focus:ring-2 focus:ring-[#047857]/20 cursor-pointer"
           >
             <option value="">Toutes les wilayas</option>
             {wilayas.map(w => <option key={w}>{w}</option>)}
@@ -116,7 +128,7 @@ function Sidebar({ selectedWilaya, setSelectedWilaya, selectedTypes, toggleType,
               <div
                 onClick={() => toggleType(type)}
                 className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 transition-all duration-150 cursor-pointer
-                  ${selectedTypes.includes(type) ? 'bg-blue-600 border-0' : 'bg-gray-100 border-2 border-gray-300'}`}
+                  ${selectedTypes.includes(type) ? 'bg-[#047857] border-0' : 'bg-gray-100 border-2 border-gray-300'}`}
               >
                 {selectedTypes.includes(type) && (
                   <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
@@ -136,23 +148,23 @@ function Sidebar({ selectedWilaya, setSelectedWilaya, selectedTypes, toggleType,
         <input
           type="range" min="0" max="100" value={priceRange}
           onChange={e => setPriceRange(Number(e.target.value))}
-          className="w-full accent-blue-600 cursor-pointer"
+          className="w-full accent-[#047857] cursor-pointer"
         />
         <div className="flex justify-between text-xs text-gray-400 mt-1">
           <span>0 DZD</span>
-          <span className="text-blue-600 font-semibold">{priceRange === 100 ? '100k+ DZD' : `${priceRange}k DZD`}</span>
+          <span className="text-[#047857] font-semibold">{priceRange === 100 ? '100k+ DZD' : `${priceRange}k DZD`}</span>
         </div>
       </div>
 
       <button
         onClick={onApply}
-        className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full text-sm font-bold transition-colors duration-200 flex items-center justify-center gap-2"
+        className="w-full py-3 bg-[#047857] hover:bg-[#065f46] text-white rounded-full text-sm font-bold transition-colors duration-200 flex items-center justify-center gap-2"
       >
         Appliquer les filtres
         <ArrowRight className="h-4 w-4" />
       </button>
 
-      <div className="mt-4 p-3 bg-blue-50 rounded-xl text-xs text-blue-700 leading-relaxed">
+      <div className="mt-4 p-3 bg-emerald-50 rounded-xl text-xs text-[#047857] leading-relaxed">
         Besoin d'aide ? Contactez notre équipe support.
       </div>
     </aside>
@@ -204,13 +216,13 @@ export default function Annonces() {
  
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 pt-20">
 
       {/* Page header — même style que Hero */}
       
 
       {/* Content */}
-      <div className="container mx-auto px-4 lg:px-8 py-8 flex gap-6">
+      <div className="container mx-auto px-4 lg:px-8 py-8 flex gap-6 pt-20">
         <Sidebar
           selectedWilaya={selectedWilaya} setSelectedWilaya={setSelectedWilaya}
           selectedTypes={selectedTypes} toggleType={toggleType}
@@ -228,7 +240,7 @@ export default function Annonces() {
               <span className="text-sm text-gray-400">Trier par :</span>
               <select
                 value={sortBy} onChange={e => setSortBy(e.target.value)}
-                className="text-sm border border-gray-200 rounded-xl px-3 py-2 bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer"
+                className="text-sm border border-gray-200 rounded-xl px-3 py-2 bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#047857]/20 cursor-pointer"
               >
                 <option value="newest">Plus récents</option>
                 <option value="price_asc">Prix croissant</option>
@@ -243,13 +255,13 @@ export default function Annonces() {
               <Search className="h-12 w-12 mx-auto mb-3 opacity-30" />
               <p className="text-lg">Aucune annonce trouvée avec ces filtres.</p>
               <button onClick={() => { setApplied({ wilaya: '', types: [], price: 100 }); setSearch('') }}
-                className="mt-4 text-blue-600 text-sm font-medium hover:underline">
+                className="mt-4 text-[#047857] text-sm font-medium hover:underline">
                 Réinitialiser les filtres
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {annonces.map((a, i) => <AnnonceCard key={a.id} annonce={a} index={i} />)}
+              {annonces.map((a, i) => <AnnonceCard key={a.id_annonce} annonce={a} index={i} />)}
             </div>
           )}
         </main>

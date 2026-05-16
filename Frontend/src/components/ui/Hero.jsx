@@ -43,9 +43,9 @@ function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 mb-6  rounded-full border border-blue-500 bg-primary/10 text-primary text-sm font-medium"
+            className="inline-flex items-center gap-2 px-4 py-2 mb-6  rounded-full border border-[#10B981] bg-primary/10 text-primary text-sm font-medium"
           >
-            <Sparkles className="h-4 w-4 text-primary text-blue-600" />
+            <Sparkles className="h-4 w-4 text-[#10B981]" />
             <span className="text-sm text-white  font-medium text-primary">
               Plateforme de services N°1 en Algérie
             </span>
@@ -58,9 +58,9 @@ function Hero() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl md:text-5xl lg:text-6xl text-white font-bold text-foreground leading-tight mb-6 text-balance"
           >
-            Professional Services{' '}
-            <span className="gradient-text">Architected</span>{' '}
-            With <span className="gradient-text text-blue-600">Trust</span>
+            Retrouve les meilleurs{' '}
+            <span className="gradient-text text-[#10B981]">artisans</span>{' '}
+            d'Algérie
           </motion.h1>
 
           {/* Subtitle */}
@@ -70,7 +70,7 @@ function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg md:text-xl text-white text-muted mb-10 max-w-2xl mx-auto text-balance"
           >
-           Qualified and verified service providers for all your home maintenance, renovation and repair needs.
+           Des prestataires qualifiés et vérifiés pour tous vos besoins en maintenance, rénovation et réparation à domicile.
           </motion.p>
 
           {/* Search Bar */}
@@ -106,7 +106,7 @@ function Hero() {
             </div>
             <button
               type="submit"
-              className="btn-primary text-white bg-blue-700 p-2.5 cursor-pointer rounded-full flex items-center justify-center gap-2 md:w-auto"
+              className="btn-primary text-white bg-[#047857] p-2.5 cursor-pointer rounded-full flex items-center justify-center gap-2 md:w-auto"
             >
               <span>Rechercher</span>
               <ArrowRight className="h-4 w-4" />
@@ -122,13 +122,13 @@ function Hero() {
           >
             <button
               onClick={() => navigate('/create')}
-              className="btn-secondary bg-indigo-600 hover:bg-indigo-700 text-white p-4 rounded-full flex items-center gap-2"
+              className="btn-secondary bg-[#047857] hover:bg-[#065f46] text-white p-4 rounded-full flex items-center gap-2"
             >
               Publier une annonce
             </button>
             <button
               onClick={() => navigate('/listings')}
-              className="text-muted hover:text-primary text-white bg-indigo-600 hover:bg-indigo-700 p-4 rounded-full font-medium transition-colors duration-200"
+              className="text-muted hover:text-primary text-white bg-[#047857] hover:bg-[#065f46] p-4 rounded-full font-medium transition-colors duration-200"
             >
               Voir toutes les annonces
             </button>
@@ -144,11 +144,11 @@ function Hero() {
             {[
               { value: '5000+', label: 'Prestataires' },
               { value: '12000+', label: 'Annonces' },
-              { value: '48', label: 'Wilayas' },
+              { value: '69', label: 'Wilayas' },
             ].map((stat, index) => (
               <div key={index} className="text-center">
-                <div className="text-2xl md:text-3xl font-bold text-foreground">{stat.value}</div>
-                <div className="text-sm text-muted">{stat.label}</div>
+                <div className="text-2xl md:text-3xl font-bold text-white">{stat.value}</div>
+                <div className="text-sm text-white/70">{stat.label}</div>
               </div>
             ))}
           </motion.div>

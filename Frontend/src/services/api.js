@@ -15,9 +15,17 @@ export const register = (nom, email, password, type_user) =>
 export const login = (email, password) =>
   api.post('/auth/login', { email, password });
 
+// ── Helpers ───────────────────────────────────────────────────
+export const getPhotoUrl = (photo) =>
+  photo ? `/uploads/${photo}` : null;
+
 // ── Annonces ──────────────────────────────────────────────────
 export const getAnnonces = (params) =>
   api.get('/annonces/listerAnnonces', { params });
+
+export const addAnnonce    = (data) => api.post('/annonces/addAnnonce', data);
+export const createAnnonce = (data) => api.post('/annonces/addAnnonce', data);
+export const getAnnonce    = (id)   => api.get(`/annonces/voirAnnonce/${id}`);
 
 // ── Forum ─────────────────────────────────────────────────────
 export const getSujets = (ouvertsUniquement = false) =>

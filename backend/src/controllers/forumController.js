@@ -113,9 +113,14 @@ const fermerSujet = async (req, res) => {
 
 const supprimerSujet = async (req, res) => {
   try {
-    if (!estAdmin(req.user)) throw new Error('Seul un admin peut supprimer un sujet.');
-    await obtenirSujetOuErreur(parseId(req.params.id));
-    await deleteSujetDb(parseId(req.params.id));
+    const sujetId = parseId(req.params.id);
+    const sujet   = await obtenirSujetOuErreur(sujetId);
+    const id_user = await getUserId(req.user.email);
+    const isOwner = sujet.id_user === id_user;
+    if (!estAdmin(req.user) && !isOwner) {
+      throw new Error("Vous n'êtes pas autorisé à supprimer ce sujet.");
+    }
+    await deleteSujetDb(sujetId);
     res.status(204).send();
   } catch (error) {
     res.status(erreurStatut(error.message)).json({ message: error.message });

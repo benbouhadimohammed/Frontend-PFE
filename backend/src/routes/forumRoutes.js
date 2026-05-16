@@ -14,18 +14,16 @@ const {
   supprimerCommentaire,
 } = require('../controllers/forumController');
 
-router.use(authMiddleware);
+// ── Routes publiques (pas de token requis) ─────────────────────
+router.get('/',          listerSujets);
+router.get('/recherche', rechercherSujets);
+router.get('/:id',       obtenirSujet);
 
-// ── Sujets ────────────────────────────────────────────────────
-router.get('/',             listerSujets);
-router.get('/recherche',    rechercherSujets);
-router.get('/:id',          obtenirSujet);
-router.post('/',            creerSujet);
-router.patch('/:id/fermer', fermerSujet);
-router.delete('/:id',       supprimerSujet);
-
-// ── Commentaires ─────────────────────────────────────────────
-router.post('/:id/commentaires',                            ajouterCommentaire);   // POST   /api/forum/:id/commentaires
-router.delete('/:sujetId/commentaires/:commentaireId',      supprimerCommentaire); // DELETE /api/forum/:sujetId/commentaires/:commentaireId
+// ── Routes protégées (token requis) ───────────────────────────
+router.post('/',                                          authMiddleware, creerSujet);
+router.patch('/:id/fermer',                               authMiddleware, fermerSujet);
+router.delete('/:id',                                     authMiddleware, supprimerSujet);
+router.post('/:id/commentaires',                          authMiddleware, ajouterCommentaire);
+router.delete('/:sujetId/commentaires/:commentaireId',    authMiddleware, supprimerCommentaire);
 
 module.exports = router;

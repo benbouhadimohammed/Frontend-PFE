@@ -57,7 +57,7 @@ export default function CreatePostModal({ open, onClose, onCreated }) {
                   value={titre}
                   onChange={(e) => setTitre(e.target.value)}
                   placeholder="De quoi voulez-vous parler ?"
-                  className="w-full border border-[#c7c4d7] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#4648d4] transition-colors"
+                  className="w-full border border-[#c7c4d7] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#047857] transition-colors"
                   required
                 />
               </div>
@@ -68,7 +68,7 @@ export default function CreatePostModal({ open, onClose, onCreated }) {
                   onChange={(e) => setContenu(e.target.value)}
                   placeholder="Expliquez votre sujet en détail..."
                   rows={5}
-                  className="w-full border border-[#c7c4d7] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#4648d4] transition-colors resize-none"
+                  className="w-full border border-[#c7c4d7] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#047857] transition-colors resize-none"
                   required
                 />
               </div>

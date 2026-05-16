@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Wrench } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const navLinks = [
@@ -42,11 +42,9 @@ export default function Navbar() {
         <div className="flex h-12 items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-primary to-blue-500">
-              <Wrench className="h-5 w-5 text-white" />
-            </div>
+            <img src="/bayticare-logo.png" alt="BaytiCare" className="h-10 w-10 object-contain" />
             <span className={`text-xl font-bold ${isScrolled ? 'text-foreground' : 'text-white'}`}>
-              Trust<span className="text-blue-500">Serv</span>
+              Bayti<span className={isScrolled ? 'text-[#10B981]' : 'text-[#10B981]'}>Care</span>
             </span>
           </Link>
 
@@ -58,8 +56,8 @@ export default function Navbar() {
                 to={link.path}
                 className={`text-sm font-medium transition-colors duration-200 ${
                   location.pathname === link.path
-                    ? 'text-blue-500 font-bold'
-                    : isScrolled ? 'text-gray-700 hover:text-blue-500' : 'text-white hover:text-blue-200'
+                    ? 'text-[#10B981] font-bold'
+                    : isScrolled ? 'text-gray-700 hover:text-[#10B981]' : 'text-white hover:text-emerald-200'
                 }`}
               >
                 {link.name}
@@ -75,8 +73,8 @@ export default function Navbar() {
                   to="/profil"
                   className={`text-sm font-medium transition-colors duration-200 ${
                     location.pathname === '/profil'
-                      ? 'text-blue-500 font-bold'
-                      : isScrolled ? 'text-gray-700 hover:text-blue-500' : 'text-white hover:text-blue-200'
+                      ? 'text-[#10B981] font-bold'
+                      : isScrolled ? 'text-gray-700 hover:text-[#10B981]' : 'text-white hover:text-emerald-200'
                   }`}
                 >
                   Mon profil
@@ -84,7 +82,7 @@ export default function Navbar() {
                 <button
                   onClick={handleLogout}
                   className={`text-sm font-medium transition-colors duration-200 ${
-                    isScrolled ? 'text-gray-700 hover:text-blue-500' : 'text-white hover:text-blue-200'
+                    isScrolled ? 'text-gray-700 hover:text-[#10B981]' : 'text-white hover:text-emerald-200'
                   }`}
                 >
                   Se déconnecter
@@ -95,12 +93,12 @@ export default function Navbar() {
                 <Link
                   to="/login"
                   className={`text-sm font-medium transition-colors duration-200 ${
-                    isScrolled ? 'text-gray-700 hover:text-blue-500' : 'text-white hover:text-blue-200'
+                    isScrolled ? 'text-gray-700 hover:text-[#10B981]' : 'text-white hover:text-emerald-200'
                   }`}
                 >
                   Se connecter
                 </Link>
-                <Link to="/register" className="bg-blue-600 text-white text-sm font-semibold py-2 px-5 rounded-full hover:bg-blue-700 transition-colors">
+                <Link to="/register" className="bg-[#047857] text-white text-sm font-semibold py-2 px-5 rounded-full hover:bg-[#065f46] transition-colors">
                   S'inscrire
                 </Link>
               </>
@@ -130,7 +128,7 @@ export default function Navbar() {
                     onClick={() => setIsOpen(false)}
                     className={`block py-2 px-3 rounded-lg text-sm font-medium transition-colors ${
                       location.pathname === link.path
-                        ? 'bg-blue-50 text-blue-600'
+                        ? 'bg-emerald-50 text-[#047857]'
                         : 'text-gray-700 hover:bg-gray-50'
                     }`}
                   >
@@ -152,7 +150,7 @@ export default function Navbar() {
                       <Link to="/login" onClick={() => setIsOpen(false)} className="py-2 px-3 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-lg">
                         Se connecter
                       </Link>
-                      <Link to="/register" onClick={() => setIsOpen(false)} className="py-2 px-3 text-sm font-semibold text-center bg-blue-600 text-white rounded-lg">
+                      <Link to="/register" onClick={() => setIsOpen(false)} className="py-2 px-3 text-sm font-semibold text-center bg-[#047857] text-white rounded-lg">
                         S'inscrire
                       </Link>
                     </>

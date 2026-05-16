@@ -51,6 +51,9 @@ CREATE TABLE IF NOT EXISTS favoris (
   UNIQUE(id_user, id_annonce)
 );
 
+-- Migration annonce photo
+ALTER TABLE annonces ADD COLUMN IF NOT EXISTS photo VARCHAR(255);
+
 CREATE TABLE IF NOT EXISTS notifications (
   id_notification SERIAL PRIMARY KEY,
   id_user         INT          NOT NULL REFERENCES users(id_user) ON DELETE CASCADE,

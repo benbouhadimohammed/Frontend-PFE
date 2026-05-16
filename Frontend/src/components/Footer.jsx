@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Wrench, Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 
 const footerLinks = {
   services: [
@@ -29,11 +29,9 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-primary to-blue-500">
-                <Wrench className="h-5 w-5 text-white" />
-              </div>
+              <img src="/bayticare-logo.png" alt="BaytiCare" className="h-10 w-10 object-contain" />
               <span className="text-xl font-bold text-foreground">
-                Trust<span className="text-blue-500">Serv</span>
+                Bayti<span className="text-[#10B981]">Care</span>
               </span>
             </Link>
             <p className="text-muted text-sm leading-relaxed mb-6 max-w-sm">
@@ -41,7 +39,7 @@ export default function Footer() {
             </p>
             <div className="space-y-2">
               <div className="flex items-center gap-3 text-sm text-muted">
-                <Mail className="h-4 w-4" /><span>contact@trustserv.dz</span>
+                <Mail className="h-4 w-4" /><span>contact@bayticare.dz</span>
               </div>
               <div className="flex items-center gap-3 text-sm text-muted">
                 <Phone className="h-4 w-4" /><span>+213 555 123 456</span>
@@ -90,7 +88,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-muted">© 2024 TrustServ. Tous droits réservés.</p>
+          <p className="text-sm text-muted">© 2025 BaytiCare. Tous droits réservés.</p>
         </div>
       </div>
     </footer>

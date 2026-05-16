@@ -8,6 +8,8 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import AdminDashboard from './pages/admindashboard';
 import ProfilePage from './pages/ProfilePage';
+import CreateAnnonce from './pages/CreateAnnonce';
+import AnnonceDetail from './pages/AnnonceDetails';
 
 export default function App() {
   return (
@@ -17,9 +19,11 @@ export default function App() {
           {/* Pages avec Navbar + Footer */}
           <Route element={<Layout />}>
             <Route index element={<HomePage />} />
-            <Route path="/forum"    element={<ForumPage />} />
-            <Route path="/listings" element={<Ads />} />
-            <Route path="/profil"   element={<ProfilePage />} />
+            <Route path="/forum"        element={<ForumPage />} />
+            <Route path="/listings"     element={<Ads />} />
+            <Route path="/profil"       element={<ProfilePage />} />
+            <Route path="/create"       element={<CreateAnnonce />} />
+            <Route path="/annonces/:id" element={<AnnonceDetail />} />
           </Route>
 
           {/* Pages auth (layout propre) */}

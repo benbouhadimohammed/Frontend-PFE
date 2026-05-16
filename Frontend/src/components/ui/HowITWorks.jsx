@@ -4,20 +4,20 @@ import { Search, MessageCircle, CheckCircle } from "lucide-react"
 const steps = [
   {
     icon: Search,
-    title: "Search",
-    description: "Browse our listings or use the search to find the service you need.",
-    color: "bg-indigo-100 text-indigo-700",
+    title: "Rechercher",
+    description: "Parcourez nos annonces ou utilisez la recherche pour trouver le service dont vous avez besoin.",
+    color: "bg-emerald-100 text-[#047857]",
   },
   {
     icon: MessageCircle,
-    title: "Contact",
-    description: "Communicate directly with service providers to discuss your project and obtain a quote..",
+    title: "Contacter",
+    description: "Communiquez directement avec les prestataires pour discuter de votre projet et obtenir un devis.",
     color: "bg-emerald-100 text-emerald-700",
   },
   {
     icon: CheckCircle,
-    title: "Realize",
-    description: "Choose the service provider that suits you and launch your project with confidence..",
+    title: "Réaliser",
+    description: "Choisissez le prestataire qui vous convient et lancez votre projet en toute confiance.",
     color: "bg-amber-100 text-amber-700",
   },
 ]
@@ -34,10 +34,10 @@ export function HowItWorks() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            How <span className="text-blue-600">TrustServ</span> Works
+            Comment <span className="text-[#10B981]">BaytiCare</span> fonctionne
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Find your ideal service provider in three simple steps
+            Trouvez votre prestataire idéal en trois étapes simples
           </p>
         </motion.div>
 
@@ -61,7 +61,7 @@ export function HowItWorks() {
                 <div className={`w-20 h-20 rounded-2xl ${step.color} flex items-center justify-center mx-auto mb-6 shadow-sm`}>
                   <step.icon className="w-9 h-9" />
                 </div>
-                <span className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-primary bg-blue-400 text-primary-foreground text-sm font-bold flex items-center justify-center shadow-md">
+                <span className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-[#047857] text-white text-sm font-bold flex items-center justify-center shadow-md">
                   {index + 1}
                 </span>
               </div>

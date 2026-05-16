@@ -55,7 +55,7 @@ function TabAnnonces() {
     setAnnonces((prev) => prev.filter((a) => a.id_annonce !== id));
   };
 
-  if (loading) return <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-indigo-500" /></div>;
+  if (loading) return <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-[#10B981]" /></div>;
 
   if (annonces.length === 0) return (
     <div className="text-center py-20">
@@ -73,10 +73,10 @@ function TabAnnonces() {
           transition={{ duration: 0.35, delay: i * 0.06 }}
           className="group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-lg hover:scale-[1.01] transition-all duration-300"
         >
-          <div className="h-2 bg-gradient-to-r from-indigo-500 to-blue-500" />
+          <div className="h-2 bg-gradient-to-r from-[#047857] to-[#10B981]" />
           <div className="p-5">
             <div className="flex items-start justify-between mb-3">
-              <span className="bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+              <span className="bg-emerald-50 text-[#047857] px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
                 {a.type_travail || 'Annonce'}
               </span>
               <button
@@ -119,7 +119,7 @@ function TabPosts() {
     setPosts((prev) => prev.filter((p) => p.id_forum !== id));
   };
 
-  if (loading) return <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-indigo-500" /></div>;
+  if (loading) return <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-[#10B981]" /></div>;
 
   if (posts.length === 0) return (
     <div className="text-center py-20">
@@ -172,7 +172,7 @@ function TabFavoris() {
     setFavoris((prev) => prev.filter((f) => f.id_favori !== id));
   };
 
-  if (loading) return <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-indigo-500" /></div>;
+  if (loading) return <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-[#10B981]" /></div>;
 
   if (favoris.length === 0) return (
     <div className="text-center py-20">
@@ -231,7 +231,7 @@ function TabNotifications() {
 
   const unreadCount = notifs.filter((n) => !n.lu).length;
 
-  if (loading) return <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-indigo-500" /></div>;
+  if (loading) return <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-[#10B981]" /></div>;
 
   return (
     <div>
@@ -239,7 +239,7 @@ function TabNotifications() {
         <div className="flex justify-end mb-4">
           <button
             onClick={handleMarkRead}
-            className="text-sm text-indigo-600 hover:text-indigo-700 font-semibold flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 px-4 py-2 rounded-xl transition-colors"
+            className="text-sm text-[#047857] hover:text-[#065f46] font-semibold flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 px-4 py-2 rounded-xl transition-colors"
           >
             <Check className="w-3.5 h-3.5" /> Tout marquer comme lu
           </button>
@@ -258,10 +258,10 @@ function TabNotifications() {
               initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3, delay: i * 0.04 }}
               className={`flex items-start gap-4 rounded-2xl px-5 py-4 border transition-all ${
-                n.lu ? 'bg-white border-gray-100' : 'bg-indigo-50 border-indigo-100 shadow-sm'
+                n.lu ? 'bg-white border-gray-100' : 'bg-emerald-50 border-emerald-100 shadow-sm'
               }`}
             >
-              <div className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${n.lu ? 'bg-gray-200' : 'bg-indigo-500'}`} />
+              <div className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${n.lu ? 'bg-gray-200' : 'bg-emerald-500'}`} />
               <div className="flex-1 min-w-0">
                 <p className={`text-sm ${n.lu ? 'text-gray-600' : 'text-gray-900 font-medium'}`}>{n.message}</p>
                 <p className="text-xs text-gray-400 mt-1">
@@ -318,14 +318,14 @@ function TabProfil({ profile, onUpdated, fileRef, photoLoading, onPhotoChange })
             <label className="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Nom complet</label>
             <input
               name="nom" value={form.nom} onChange={handleChange} required
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-indigo-400 focus:outline-none transition-all text-sm font-medium"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-[#10B981] focus:outline-none transition-all text-sm font-medium"
             />
           </div>
           <div>
             <label className="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Email</label>
             <input
               name="email" type="email" value={form.email} onChange={handleChange} required
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-indigo-400 focus:outline-none transition-all text-sm font-medium"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-[#10B981] focus:outline-none transition-all text-sm font-medium"
             />
           </div>
         </div>
@@ -334,7 +334,7 @@ function TabProfil({ profile, onUpdated, fileRef, photoLoading, onPhotoChange })
           <input
             name="telephone" value={form.telephone} onChange={handleChange}
             placeholder="+213 ..."
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-indigo-400 focus:outline-none transition-all text-sm font-medium"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-[#10B981] focus:outline-none transition-all text-sm font-medium"
           />
         </div>
         {profile.type_user === 'prestataire' && (
@@ -343,13 +343,13 @@ function TabProfil({ profile, onUpdated, fileRef, photoLoading, onPhotoChange })
             <textarea
               name="bio" value={form.bio} onChange={handleChange} rows={4}
               placeholder="Décrivez vos compétences et expériences..."
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-indigo-400 focus:outline-none transition-all text-sm font-medium resize-none"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-[#10B981] focus:outline-none transition-all text-sm font-medium resize-none"
             />
           </div>
         )}
         <button
           type="submit" disabled={loading}
-          className="bg-gradient-to-r from-indigo-500 to-blue-500 hover:from-indigo-600 hover:to-blue-600 text-white font-bold px-8 py-3 rounded-xl transition-all hover:scale-[1.02] active:scale-[0.98] shadow-sm disabled:opacity-60 flex items-center gap-2 text-sm"
+          className="bg-gradient-to-r from-[#047857] to-[#10B981] hover:from-[#065f46] hover:to-[#047857] text-white font-bold px-8 py-3 rounded-xl transition-all hover:scale-[1.02] active:scale-[0.98] shadow-sm disabled:opacity-60 flex items-center gap-2 text-sm"
         >
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
           Enregistrer les modifications
@@ -418,14 +418,14 @@ function TabSecurite() {
               <input
                 type="password" name={name} value={form[name]} onChange={handleChange} required
                 placeholder="••••••••"
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-indigo-400 focus:outline-none transition-all text-sm font-medium"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-[#10B981] focus:outline-none transition-all text-sm font-medium"
               />
             </div>
           ))}
           <p className="text-xs text-gray-400">Min. 8 caractères, une majuscule, une minuscule et un chiffre.</p>
           <button
             type="submit" disabled={loading}
-            className="bg-gradient-to-r from-indigo-500 to-blue-500 hover:from-indigo-600 hover:to-blue-600 text-white font-bold px-8 py-3 rounded-xl transition-all hover:scale-[1.02] active:scale-[0.98] shadow-sm disabled:opacity-60 flex items-center gap-2 text-sm"
+            className="bg-gradient-to-r from-[#047857] to-[#10B981] hover:from-[#065f46] hover:to-[#047857] text-white font-bold px-8 py-3 rounded-xl transition-all hover:scale-[1.02] active:scale-[0.98] shadow-sm disabled:opacity-60 flex items-center gap-2 text-sm"
           >
             {loading && <Loader2 className="w-4 h-4 animate-spin" />}
             Mettre à jour
@@ -523,7 +523,7 @@ export default function ProfilePage() {
 
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50">
-      <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
+      <Loader2 className="w-8 h-8 animate-spin text-[#10B981]" />
     </div>
   );
 
@@ -555,7 +555,7 @@ export default function ProfilePage() {
           <div className="flex flex-col md:flex-row gap-7 items-start md:items-center">
             {/* Photo */}
             <div className="relative shrink-0">
-              <div className="w-32 h-32 md:w-36 md:h-36 rounded-2xl overflow-hidden shadow-lg border-4 border-white bg-gradient-to-br from-indigo-400 to-blue-500 flex items-center justify-center">
+              <div className="w-32 h-32 md:w-36 md:h-36 rounded-2xl overflow-hidden shadow-lg border-4 border-white bg-gradient-to-br from-[#10B981] to-[#047857] flex items-center justify-center">
                 {avatarSrc
                   ? <img src={avatarSrc} alt="Photo de profil" className="w-full h-full object-cover" />
                   : <User className="w-14 h-14 text-white/80" />
@@ -564,7 +564,7 @@ export default function ProfilePage() {
               <button
                 onClick={() => fileRef.current?.click()}
                 disabled={photoLoading}
-                className="absolute -bottom-2 -right-2 bg-indigo-600 hover:bg-indigo-700 text-white w-9 h-9 rounded-xl flex items-center justify-center shadow-md transition-all hover:scale-110"
+                className="absolute -bottom-2 -right-2 bg-[#047857] hover:bg-[#065f46] text-white w-9 h-9 rounded-xl flex items-center justify-center shadow-md transition-all hover:scale-110"
               >
                 {photoLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Camera className="w-4 h-4" />}
               </button>
@@ -591,7 +591,7 @@ export default function ProfilePage() {
 
           <button
             onClick={() => setActiveTab('profil')}
-            className="bg-gradient-to-r from-indigo-500 to-blue-500 text-white px-7 py-3.5 rounded-xl font-bold text-sm transition-all hover:scale-[1.02] active:scale-[0.98] shadow-sm flex items-center gap-2 shrink-0"
+            className="bg-gradient-to-r from-[#047857] to-[#10B981] text-white px-7 py-3.5 rounded-xl font-bold text-sm transition-all hover:scale-[1.02] active:scale-[0.98] shadow-sm flex items-center gap-2 shrink-0"
           >
             <Pencil className="w-4 h-4" /> Modifier le profil
           </button>
@@ -601,9 +601,9 @@ export default function ProfilePage() {
         <section className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-12">
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-2">
             <span className="text-gray-400 text-xs font-bold uppercase tracking-widest">Annonces</span>
-            <span className="text-4xl font-extrabold text-indigo-600">{counts.annonces}</span>
+            <span className="text-4xl font-extrabold text-[#047857]">{counts.annonces}</span>
             <div className="mt-3 h-1 w-full bg-gray-100 rounded-full overflow-hidden">
-              <div className="h-full bg-indigo-500 rounded-full" style={{ width: `${Math.min(counts.annonces * 10, 100)}%` }} />
+              <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${Math.min(counts.annonces * 10, 100)}%` }} />
             </div>
           </div>
 
@@ -623,12 +623,12 @@ export default function ProfilePage() {
             </span>
           </div>
 
-          <div className="bg-gradient-to-br from-indigo-500 to-blue-600 p-6 rounded-2xl shadow-sm flex flex-col justify-between text-white">
+          <div className="bg-gradient-to-br from-[#047857] to-[#10B981] p-6 rounded-2xl shadow-sm flex flex-col justify-between text-white">
             <div>
-              <span className="text-indigo-200 text-xs font-bold uppercase tracking-widest">Notifications</span>
+              <span className="text-emerald-100 text-xs font-bold uppercase tracking-widest">Notifications</span>
               <div className="text-5xl font-extrabold tracking-tighter mt-1">{unreadCount}</div>
             </div>
-            <p className="text-indigo-200 text-xs mt-3">
+            <p className="text-emerald-100 text-xs mt-3">
               {memberSince ? `Membre depuis ${memberSince}` : 'Non lues'}
             </p>
           </div>
@@ -642,15 +642,15 @@ export default function ProfilePage() {
               onClick={() => setActiveTab(id)}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all ${
                 activeTab === id
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'bg-white text-gray-500 border border-gray-100 hover:border-indigo-200 hover:text-indigo-600'
+                  ? 'bg-[#047857] text-white shadow-sm'
+                  : 'bg-white text-gray-500 border border-gray-100 hover:border-emerald-200 hover:text-[#047857]'
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />
               {label}
               {id === 'notifications' && unreadCount > 0 && (
                 <span className={`text-xs font-bold px-1.5 py-0.5 rounded-full ${
-                  activeTab === id ? 'bg-white/20' : 'bg-indigo-100 text-indigo-600'
+                  activeTab === id ? 'bg-white/20' : 'bg-emerald-100 text-[#047857]'
                 }`}>
                   {unreadCount}
                 </span>

@@ -2,14 +2,32 @@ const pool = require('../config/db')
 
 const getStats = async (req, res) => {
   try {
-    const users    = await pool.query('SELECT COUNT(*) FROM users')
-    const annonces = await pool.query('SELECT COUNT(*) FROM annonces')
-    const posts    = await pool.query('SELECT COUNT(*) FROM forum_post')
+    const [users, annonces, posts] = await Promise.all([
+      pool.query('SELECT COUNT(*) FROM users'),
+      pool.query('SELECT COUNT(*) FROM annonces'),
+      pool.query('SELECT COUNT(*) FROM forum_post'),
+    ])
+
+    let favCount = 0
+    try {
+      const fav = await pool.query('SELECT COUNT(*) FROM favoris')
+      favCount = parseInt(fav.rows[0].count)
+    } catch (_) {}
+
+    let byType = []
+    try {
+      const bt = await pool.query(
+        `SELECT type_travail, COUNT(*)::int AS count FROM annonces WHERE type_travail IS NOT NULL GROUP BY type_travail ORDER BY count DESC LIMIT 8`
+      )
+      byType = bt.rows
+    } catch (_) {}
 
     res.json({
       users:    parseInt(users.rows[0].count),
       annonces: parseInt(annonces.rows[0].count),
       posts:    parseInt(posts.rows[0].count),
+      favoris:  favCount,
+      byType,
     })
   } catch (error) {
     res.status(500).json({ message: error.message })
@@ -41,9 +59,12 @@ const deleteUser = async (req, res) => {
 
 const getAllAnnonces = async (req, res) => {
   try {
-    const result = await pool.query(
-      'SELECT * FROM annonces '
-    )
+    const result = await pool.query(`
+      SELECT a.*, u.nom AS auteur_nom, u.email AS auteur_email
+      FROM annonces a
+      LEFT JOIN users u ON a.id_user = u.id_user
+      ORDER BY a.date_publication DESC
+    `)
     res.json(result.rows)
   } catch (error) {
     res.status(500).json({ message: error.message })
@@ -63,9 +84,12 @@ const deleteAnnonce = async (req, res) => {
 
 const getAllPosts = async (req, res) => {
   try {
-    const result = await pool.query(
-      'SELECT * FROM forum_post '
-    )
+    const result = await pool.query(`
+      SELECT p.*, u.nom AS auteur_nom
+      FROM forum_post p
+      LEFT JOIN users u ON p.id_user = u.id_user
+      ORDER BY p.date_creation DESC
+    `)
     res.json(result.rows)
   } catch (error) {
     res.status(500).json({ message: error.message })

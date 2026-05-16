@@ -1,43 +1,87 @@
 import { motion } from 'framer-motion';
 import { timeAgo } from '../utils/timeAgo';
+import { MessageCircle, Clock, ChevronRight } from 'lucide-react';
 
-export default function PostRow({ post, onClick }) {
+const AVATAR_COLORS = [
+  { bg: 'bg-emerald-100', text: 'text-emerald-700', ring: 'ring-emerald-200' },
+  { bg: 'bg-blue-100',    text: 'text-blue-700',    ring: 'ring-blue-200'    },
+  { bg: 'bg-violet-100',  text: 'text-violet-700',  ring: 'ring-violet-200'  },
+  { bg: 'bg-amber-100',   text: 'text-amber-700',   ring: 'ring-amber-200'   },
+  { bg: 'bg-rose-100',    text: 'text-rose-700',    ring: 'ring-rose-200'    },
+  { bg: 'bg-cyan-100',    text: 'text-cyan-700',    ring: 'ring-cyan-200'    },
+  { bg: 'bg-fuchsia-100', text: 'text-fuchsia-700', ring: 'ring-fuchsia-200' },
+];
+
+export default function PostRow({ post, onClick, index = 0 }) {
+  const color = AVATAR_COLORS[(post.id_user ?? 0) % AVATAR_COLORS.length];
+
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -2 }}
-      transition={{ duration: 0.22 }}
+      transition={{ duration: 0.25, delay: index * 0.04 }}
       onClick={onClick}
-      className="group bg-white p-6 rounded-2xl cursor-pointer transition-all duration-300 hover:shadow-xl hover:shadow-indigo-500/5 flex flex-col md:flex-row items-start md:items-center gap-6 border border-transparent hover:border-[#c7c4d7]/40"
+      className="group relative bg-white rounded-2xl cursor-pointer border border-gray-100 hover:border-[#10B981]/30 hover:shadow-lg hover:shadow-emerald-500/5 transition-all duration-300 overflow-hidden"
     >
-      <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-[#f2f4f6] text-[#464554]">
-        <span className="material-symbols-outlined">forum</span>
-      </div>
+      {/* Left accent bar */}
+      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#047857] to-[#10B981] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-l-2xl" />
 
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-3 mb-1">
-          {post.est_ferme && (
-            <span className="text-[10px] uppercase tracking-widest font-bold px-2 py-0.5 bg-red-100 text-red-600 rounded-full">
-              Fermé
+      <div className="flex items-start gap-4 p-5 pl-6">
+        {/* Avatar */}
+        <div className={`flex-shrink-0 w-11 h-11 rounded-full ${color.bg} ${color.text} ring-2 ${color.ring} flex items-center justify-center font-bold text-sm`}>
+          U{post.id_user ?? '?'}
+        </div>
+
+        {/* Content */}
+        <div className="flex-1 min-w-0">
+          {/* Top row: badges + date */}
+          <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+            {post.est_ferme ? (
+              <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-widest font-bold px-2.5 py-1 bg-red-50 text-red-500 rounded-full border border-red-100">
+                <span className="w-1.5 h-1.5 rounded-full bg-red-400 inline-block" />
+                Fermé
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-widest font-bold px-2.5 py-1 bg-emerald-50 text-[#047857] rounded-full border border-emerald-100">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] inline-block" />
+                Ouvert
+              </span>
+            )}
+            <span className="flex items-center gap-1 text-xs text-gray-400">
+              <Clock className="h-3 w-3" />
+              {timeAgo(post.date_creation)}
             </span>
-          )}
-          <span className="text-xs text-[#464554]/60 font-medium">{timeAgo(post.date_creation)}</span>
-        </div>
-        <h2 className="text-lg font-bold text-[#191c1e] group-hover:text-[#4648d4] transition-colors truncate">
-          {post.titre}
-        </h2>
-        <p className="text-[#464554] text-sm mt-1 line-clamp-1">{post.contenu}</p>
-      </div>
+          </div>
 
-      <div className="flex items-center gap-6 self-end md:self-auto border-t md:border-t-0 pt-4 md:pt-0 md:pl-6 border-[#c7c4d7]/20">
-        <div className="text-center">
-          <div className="text-sm font-bold text-[#191c1e]">#{post.id_forum}</div>
-          <div className="text-[10px] uppercase text-[#464554] opacity-60">ID</div>
+          {/* Title */}
+          <h2 className="text-base font-bold text-gray-900 group-hover:text-[#047857] transition-colors duration-200 leading-snug mb-1.5 line-clamp-1">
+            {post.titre}
+          </h2>
+
+          {/* Content preview */}
+          <p className="text-sm text-gray-400 line-clamp-2 leading-relaxed">
+            {post.contenu}
+          </p>
+
+          {/* Footer */}
+          <div className="flex items-center gap-4 mt-3">
+            <span className="flex items-center gap-1.5 text-xs text-gray-400">
+              <MessageCircle className="h-3.5 w-3.5" />
+              Discussion
+            </span>
+            <span className="text-xs text-gray-300">·</span>
+            <span className="text-xs text-gray-400">
+              Par <span className="font-semibold text-gray-500">Utilisateur #{post.id_user}</span>
+            </span>
+          </div>
         </div>
-        <div className="text-center">
-          <span className="material-symbols-outlined text-[#4648d4] text-xl">chevron_right</span>
+
+        {/* Right arrow */}
+        <div className="flex-shrink-0 self-center">
+          <div className="w-9 h-9 rounded-full bg-gray-50 group-hover:bg-emerald-50 flex items-center justify-center transition-colors duration-200">
+            <ChevronRight className="h-4 w-4 text-gray-300 group-hover:text-[#047857] transition-colors duration-200" />
+          </div>
         </div>
       </div>
     </motion.div>

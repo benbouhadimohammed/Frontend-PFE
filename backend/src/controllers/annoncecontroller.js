@@ -11,6 +11,7 @@ const addAnnonce = async (req, res) => {
   try {
     const { titre, description, prix, wilaya, type_travail } = req.body;
     const id_user = req.user.id_user;
+    const photo = req.file ? req.file.filename : null;
 
     if (!titre || !description || !prix || !wilaya || !type_travail) {
       return res.status(400).json({ message: "All fields required" });
@@ -22,7 +23,8 @@ const addAnnonce = async (req, res) => {
       type_travail,
       prix,
       wilaya,
-      id_user
+      id_user,
+      photo
     );
 
     res.status(201).json(annonce);
@@ -80,7 +82,8 @@ const editAnnonce = async (req, res) => {
 // Lister toutes les annonces
 const listerAnnonces = async (req, res) => {
   try {
-    const annonces = await getAllAnnonces();
+    const { wilaya, type_travail, prix_max, search } = req.query;
+    const annonces = await getAllAnnonces({ wilaya, type_travail, prix_max, search });
     res.json(annonces);
   } catch (error) {
     res.status(500).json({ message: error.message });

@@ -36,8 +36,8 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 relative overflow-hidden flex items-center justify-center">
-      <div className="absolute top-0 left-0 w-96 h-96 bg-indigo-200/30 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-200/30 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 pointer-events-none" />
+      <div className="absolute top-0 left-0 w-96 h-96 bg-emerald-100/30 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#F5EFE0]/60 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 pointer-events-none" />
 
       <div className="grid grid-cols-1 md:grid-cols-2 w-full max-w-7xl mx-auto px-6 md:px-12 items-center gap-12 relative z-10">
 
@@ -45,15 +45,15 @@ export default function LoginPage() {
         <div className="hidden md:flex flex-col space-y-8">
           <div className="space-y-4">
             <h1 className="text-5xl font-extrabold text-gray-900 leading-tight">
-              Architectural integrity in <br />
-              <span className="text-indigo-600">digital services.</span>
+              Les meilleurs artisans, <br />
+              <span className="text-[#047857]">à portée de main.</span>
             </h1>
             <p className="text-lg text-gray-600 max-w-md">
-              Experience a curated environment built for precision, clarity, and authoritative performance.
+              Trouvez des prestataires qualifiés et vérifiés pour tous vos travaux à domicile en Algérie.
             </p>
           </div>
           <div className="rounded-3xl overflow-hidden shadow-2xl border-8 border-white/50">
-            <img src="/bg-img.jpg" alt="TrustServ" className="w-full h-full object-cover" />
+            <img src="/bg-img.jpg" alt="BaytiCare" className="w-full h-full object-cover" />
           </div>
         </div>
 
@@ -65,17 +65,17 @@ export default function LoginPage() {
             transition={{ duration: 0.55, ease: 'easeOut' }}
             className="relative w-full max-w-md"
           >
-            <div className="bg-white/80 backdrop-blur-md border border-white rounded-3xl shadow-xl shadow-indigo-100/50 p-8 md:p-10">
+            <div className="bg-white/80 backdrop-blur-md border border-white rounded-3xl shadow-xl shadow-emerald-100/50 p-8 md:p-10">
 
               <motion.div className="text-center mb-8">
-                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-linear-to-br from-indigo-500 to-blue-500 mb-4 shadow-lg">
+                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-linear-to-br from-[#047857] to-[#10B981] mb-4 shadow-lg">
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
                     <polyline points="9 22 9 12 15 12 15 22"/>
                   </svg>
                 </div>
                 <h1 className="text-2xl font-bold text-gray-900">
-                  Welcome Back To Trust<span className="text-blue-600">Serv</span>
+                  Bienvenue sur Bayti<span className="text-[#10B981]">Care</span>
                 </h1>
                 <p className="text-sm text-gray-500 mt-1">Connectez-vous à votre compte</p>
               </motion.div>
@@ -102,14 +102,14 @@ export default function LoginPage() {
                     onChange={(e) => setEmail(e.target.value)}
                     onKeyDown={handleKeyDown}
                     placeholder="vous@exemple.com"
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:ring-2 focus:ring-indigo-400 focus:outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:ring-2 focus:ring-[#10B981] focus:outline-none transition-all"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <label className="block text-sm font-medium text-gray-700">Mot de passe</label>
-                    <a href="#" className="text-xs text-indigo-500 font-medium hover:underline">Mot de passe oublié ?</a>
+                    <a href="#" className="text-xs text-[#10B981] font-medium hover:underline">Mot de passe oublié ?</a>
                   </div>
                   <input
                     type="password"
@@ -117,7 +117,7 @@ export default function LoginPage() {
                     onChange={(e) => setPassword(e.target.value)}
                     onKeyDown={handleKeyDown}
                     placeholder="••••••••"
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:ring-2 focus:ring-indigo-400 focus:outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:ring-2 focus:ring-[#10B981] focus:outline-none transition-all"
                   />
                 </div>
 
@@ -126,7 +126,7 @@ export default function LoginPage() {
                   whileTap={{ scale: 0.99 }}
                   onClick={handleLogin}
                   disabled={loading}
-                  className="w-full bg-linear-to-r from-indigo-500 to-blue-500 text-white font-semibold py-3 rounded-xl shadow-lg mt-2 disabled:opacity-60"
+                  className="w-full bg-linear-to-r from-[#047857] to-[#10B981] text-white font-semibold py-3 rounded-xl shadow-lg mt-2 disabled:opacity-60"
                 >
                   {loading ? 'Connexion...' : 'Se connecter'}
                 </motion.button>
@@ -140,7 +140,7 @@ export default function LoginPage() {
 
               <p className="text-center text-sm text-gray-500">
                 Pas encore de compte ?{' '}
-                <Link to="/register" className="text-indigo-500 font-semibold hover:underline">S'inscrire</Link>
+                <Link to="/register" className="text-[#10B981] font-semibold hover:underline">S'inscrire</Link>
               </p>
             </div>
           </motion.div>
