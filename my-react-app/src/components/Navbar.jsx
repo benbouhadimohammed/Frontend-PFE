@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Wrench } from "lucide-react";
+import { Menu, X, Wrench, MessageSquare, User, Heart } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
+
 
 const navLinks = [
   { name: "Accueil", path: "/" },
@@ -9,15 +11,14 @@ const navLinks = [
   { name: "Forum", path: "/forum" },
 ];
 
-function Navbar() {
+ function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
-  const hideOnRoutes = ['/login', '/admin'];
-  
-  if (hideOnRoutes.includes(location.pathname)) {
-    return null; 
-  }
+  const hideOnRoutes = ["/login", "/admin", "/admind"];
+  const isAuth = !!localStorage.getItem("token");
+    
+
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,7 +33,16 @@ function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  return (
+  if (hideOnRoutes.includes(location.pathname)) {
+    return null;
+  }
+  const handleLogout = () => {
+    logoutUser();
+    navigate('/login');
+  };
+  
+
+ return (
     <header
       className={`fixed top-0 z-50 w-full transition-all duration-300 ${
         isScrolled
@@ -44,11 +54,11 @@ function Navbar() {
         <div className="flex h-12  items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-primary to-blue-500">
-              <Wrench className="h-5 w-5 text-white" />
+            
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-linear-to-br from-primary to-[#047857]">
             </div>
-            <span className="text-xl text-white font-bold text-foreground">
-              Trust<span className="text-primary text-blue-600">Serv</span>
+           <span className="text-3xl text-white font-extrabold text-foreground">
+              Bayti<span className="text-primary text-[#047857]">Care</span>
             </span>
           </Link>
 
@@ -58,14 +68,14 @@ function Navbar() {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`text-sm font-medium transition-colors duration-200 ${
+                className={`text-md font-medium transition-colors duration-200 ${
                   location.pathname === link.path
                     ? isScrolled
-                      ? "text-gray-700"
-                      : "text-white hover:text-blue-600"
+                      ? "text-gray-700 hover:text-[#047857]"
+                      : "text-[#047857] hover:text-[#047857]"
                     : isScrolled
-                      ? "text-gray-700"
-                      : "text-white hover:text-blue-600"
+                      ? "text-gray-700 hover:text-[#047857]"
+                      : "text-[#047857] hover:text-[#047857]"
                 }`}
               >
                 {link.name}
@@ -74,24 +84,74 @@ function Navbar() {
           </div>
 
           {/* Desktop Auth Buttons */}
-          <div className="hidden md:flex items-center gap-3 text-white">
-            <Link
-              to="/login"
-              className={`text-sm font-medium transition-colors duration-200 ${
-                isScrolled
-                  ? "text-gray-700 hover:text-blue-600"
-                  : "text-white hover:text-blue-200"
-              }`}
-            >
-              Sign in
-            </Link>
-            <Link
-              to="/auth?mode=register"
-              className="btn-primary  bg-blue-700 p-4 rounded-full  text-sm py-2 px-5"
-            >
-              Sign up
-            </Link>
-          </div>
+
+          <div className="hidden md:flex items-center gap-5 text-white">
+  {isAuth ? (
+    <>
+      {/* 1. Icône Favoris */}
+      <Link
+        to="/favoris"
+        className={`p-1.5 rounded-lg transition-colors duration-200 ${
+          isScrolled ? "text-gray-700 hover:text-red-500" : "text-white hover:text-red-400"
+        }`}
+        title="Mes Favoris"
+      >
+        <Heart className="h-5 w-5" />
+      </Link>
+
+      {/* 2. Icône Messages */}
+      <Link
+        to="/messages"
+        className={`p-1.5 rounded-lg transition-colors duration-200 ${
+          isScrolled ? "text-gray-700 hover:text-[#047857]" : "text-white hover:text-emerald-300"
+        }`}
+        title="Messages"
+      >
+        <MessageSquare className="h-5 w-5" />
+      </Link>
+
+      {/* 3. Icône Profil */}
+      <Link
+        to="/profil"
+        className={`p-1.5 rounded-lg transition-colors duration-200 ${
+          isScrolled ? "text-gray-700 hover:text-[#047857]" : "text-white hover:text-emerald-300"
+        }`}
+        title="Mon profil"
+      >
+        <User className="h-5 w-5" />
+      </Link>
+
+      {/* Bouton Déconnexion existant */}
+      <button
+        onClick={() => {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          window.location.href = "/";
+        }}
+        className="btn-primary bg-[#047857] p-4 rounded-full text-sm py-2 px-5 hover:bg-[#035e43] transition-colors ml-2"
+      >
+        Déconnexion
+      </button>
+    </>
+  ) : (
+    <>
+      <Link
+        to="/login"
+        className={`text-sm font-medium transition-colors duration-200 ${
+          isScrolled ? "text-gray-700 hover:text-[#047857]" : "text-white hover:text-[#047857]"
+        }`}
+      >
+        Sign in
+      </Link>
+      <Link
+        to="/register"
+        className="btn-primary bg-[#047857] p-4 rounded-full text-sm py-2 px-5"
+      >
+        Sign up
+      </Link>
+    </>
+  )}
+</div>
 
           {/* Mobile Menu Button */}
           <button
@@ -151,4 +211,4 @@ function Navbar() {
   );
 }
 
-export default Navbar;
+export default Navbar

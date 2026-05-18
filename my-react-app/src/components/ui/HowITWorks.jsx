@@ -34,7 +34,7 @@ export function HowItWorks() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            How <span className="text-blue-600">TrustServ</span> Works
+            How <span className="text-[#047857]">BaytiCare</span> Works
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Find your ideal service provider in three simple steps

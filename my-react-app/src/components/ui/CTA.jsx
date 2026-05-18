@@ -8,7 +8,7 @@ const CTA = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
         whileHover={{ scale: 1.02 }}
-        className="bg-linear-to-br from-indigo-500 via-blue-500 to-gray-700 rounded-3xl px-10 py-10 flex items-center justify-between flex-wrap gap-8 max-w-5xl h-full w-full"
+        className="bg-linear-to-br from-[#047857] via-[#023627] to-gray-700 rounded-3xl px-10 py-10 flex items-center justify-between flex-wrap gap-8 max-w-5xl h-full w-full"
       >
         <div>
           <h2 className="text-3xl font-bold text-white leading-tight">
@@ -21,10 +21,10 @@ const CTA = () => {
         <div className="flex gap-4 flex-wrap">
           
           <motion.a
-            href='/create'
+            href='/annonces/create'
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="bg-white text-blue-500 font-semibold px-6 py-3 rounded-full hover:bg-gray-100 transition-colors"
+            className="bg-white text-[#047857] font-semibold px-6 py-3 rounded-full hover:bg-gray-100 transition-colors"
           >
             Post a Listing
           </motion.a>

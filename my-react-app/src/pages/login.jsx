@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../services/api';
+import Footer from '../components/Footer';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -9,149 +10,185 @@ export default function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  
+  // Récupération du statut bloqué depuis les paramètres de l'URL
+  const isBlocked = new URLSearchParams(location.search).get('blocked');
 
- const handleLogin = async () => {
+  const handleLogin = async (e) => {
+    if (e) e.preventDefault();
+    setError('');
+
+    if (isBlocked) {
+      setError("Votre compte a été bloqué. Contactez un administrateur.");
+      return;
+    }
+
+    setLoading(true);
     try {
       const res = await api.post('/auth/login', {
         email,
         password,
       });
-      console.log(res.data);
-      localStorage.setItem('token', res.data.token);
 
-     
+      localStorage.setItem('token', res.data.token);
+      localStorage.setItem('user', JSON.stringify(res.data.user));
+      
       if (res.data.user.role === 'admin') {
         navigate('/admin');
       } else {
         navigate('/');
       }
     } catch (err) {
-      setError('Email ou mot de passe incorrect');
+      setError(err.response?.data?.message || 'Email ou mot de passe incorrect.');
+    } finally {
+      setLoading(false);
     }
   };
-
 
   const handleKeyDown = (e) => {
     if (e.key === 'Enter') handleLogin();
   };
 
- return (
-  <div className="min-h-screen bg-slate-50 relative overflow-hidden flex items-center justify-center">
-    {/* 1. Background Decorative Blobs - Fixed and out of the way */}
-    <div className="absolute top-0 left-0 w-96 h-96 bg-indigo-200/30 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-    <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-200/30 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 pointer-events-none" />
-
-    {/* 2. Main Grid Container - Wraps BOTH Left and Right sides */}
-    <div className="grid grid-cols-1 md:grid-cols-2 w-full max-w-7xl mx-auto px-6 md:px-12 items-center gap-12 relative z-10">
+  return (
+    <div className="min-h-screen flex flex-col bg-[#FCF9F2]" onKeyDown={handleKeyDown}>
       
-      {/* --- LEFT SIDE: Image and Title --- */}
-      <div className="hidden md:flex flex-col space-y-8">
-        <div className="space-y-4">
-          <h1 className="text-5xl font-extrabold text-gray-900 leading-tight">
-            Architectural integrity in <br />
-            <span className="text-indigo-600">digital services.</span>
-          </h1>
-          <p className="text-lg text-gray-600 max-w-md">
-            Experience a curated environment built for precision, clarity, and authoritative performance.
-          </p>
-        </div>
-        
-        <div className="rounded-3xl overflow-hidden shadow-2xl border-8 border-white/50">
-          <img 
-            src="/bg-img.jpg" 
-            alt="Structural background" 
-            className="w-full h-full object-cover"
-          />
-        </div>
-      </div>
-
-      {/* --- RIGHT SIDE: The Login Card --- */}
-      <div className="flex justify-center md:justify-end">
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.55, ease: 'easeOut' }}
-          className="relative w-full max-w-md"
-        >
-          <div className="bg-white/80 backdrop-blur-md border border-white rounded-3xl shadow-xl shadow-indigo-100/50 p-8 md:p-10">
+      {/* ─── NAVBAR FIXE ET ÉPURÉE POUR LA PAGE LOGIN ─── */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#FCF9F2]/80 backdrop-blur-md border-b border-[#E8DCC8]/40 py-4">
+        <nav className="container mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-3 h-10 items-center">
             
-            {/* Logo / Brand */}
-            <motion.div className="text-center mb-8">
-              <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-linear-to-br from-indigo-500 to-blue-500 mb-4 shadow-lg">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                  <polyline points="9 22 9 12 15 12 15 22"/>
-                </svg>
-              </div>
-              <h1 className="text-2xl font-bold text-gray-900">Welcome Back To Trust<span className='text-blue-600'>Serv</span></h1>
-              <p className="text-sm text-gray-500 mt-1">Connectez-vous à votre compte</p>
-            </motion.div>
+            {/* Colonne Gauche (Vide pour l'équilibre du centrage) */}
+            <div></div>
 
-            {/* Error Message */}
-            <AnimatePresence>
-              {error && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-3 rounded-xl mb-5 flex items-center gap-2"
-                >
-                  {error}
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* Colonne Centre : Logo & Nom */}
+            <div className="flex justify-center">
+              <Link to="/" className="flex items-center gap-2">
+                <span className="text-2xl font-extrabold tracking-tight text-[#191c1e]">
+                  Bayti<span className="text-[#047857]">Care</span>
+                </span>
+              </Link>
+            </div>
 
-            {/* Form Fields */}
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">Adresse email</label>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  placeholder="vous@exemple.com"
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:ring-2 focus:ring-indigo-400 focus:outline-none transition-all"
-                />
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-sm font-medium text-gray-700">Mot de passe</label>
-                  <a href="#" className="text-xs text-indigo-500 font-medium">Mot de passe oublié ?</a>
-                </div>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:ring-2 focus:ring-indigo-400 focus:outline-none transition-all"
-                />
-              </div>
-
-              <motion.button
-                whileHover={{ scale: 1.01 }}
-                whileTap={{ scale: 0.99 }}
-                onClick={handleLogin}
-                className="w-full bg-linear-to-r from-indigo-500 to-blue-500 text-white font-semibold py-3 rounded-xl shadow-lg mt-2"
+            {/* Colonne Droite : Bouton d'action Inscription uniquement */}
+            <div className="flex justify-end">
+              <Link
+                to="/register"
+                className="bg-[#047857] text-white px-5 py-2 rounded-full text-xs font-bold hover:bg-[#035e43] transition-all shadow-sm shadow-emerald-100"
               >
-                {loading ? 'Connexion...' : 'Se connecter'}
-              </motion.button>
+                S'inscrire
+              </Link>
             </div>
 
-            <div className="flex items-center gap-3 my-6">
-              <div className="flex-1 h-px bg-gray-200" />
-              <span className="text-xs text-gray-400">ou</span>
-              <div className="flex-1 h-px bg-gray-200" />
-            </div>
+          </div>
+        </nav>
+      </header>
 
-            <p className="text-center text-sm text-gray-500">
-              Pas encore de compte ?{' '}
-              <Link to="/register" className="text-indigo-500 font-semibold">S'inscrire</Link>
-            </p>
+      {/* ─── CORPS DE LA PAGE / FORMULAIRE (ALIGNÉ SUR REGISTER) ─── */}
+      <main className="flex-grow flex items-center justify-center px-4 pt-28 pb-12 md:py-24">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="w-full max-w-xl"
+        >
+          <div className="relative bg-white rounded-2xl p-8 md:p-12 shadow-sm border border-[#c7c4d7]/20 overflow-hidden">
+            {/* Effet d'arrière-plan flouté émeraude */}
+            <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#D1FAE5] opacity-30 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="relative z-10">
+              <div className="mb-10">
+                <h1 className="text-4xl font-extrabold tracking-tight text-[#191c1e] mb-3">Connexion</h1>
+                <p className="text-[#464554] text-sm leading-relaxed max-w-md">
+                  Bon retour parmi nous ! Connectez-vous pour accéder à vos services et discussions.
+                </p>
+              </div>
+
+              <form onSubmit={handleLogin} className="space-y-6">
+                
+                {/* Champ Adresse Email */}
+                <div className="space-y-2">
+                  <label className="text-[#464554] text-xs font-bold tracking-widest uppercase ml-1 block">Adresse email</label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    disabled={isBlocked || loading}
+                    placeholder="nom@exemple.com"
+                    required
+                    className="w-full bg-[#f2f4f6] border-0 rounded-xl px-4 py-3.5 text-sm focus:ring-2 focus:ring-[#047857]/40 focus:bg-white transition-all placeholder:text-[#767586] outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+                  />
+                </div>
+
+                {/* Champ Mot de passe */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between px-1">
+                    <label className="text-[#464554] text-xs font-bold tracking-widest uppercase block">Mot de passe</label>
+                    <a href="#" className="text-xs text-[#047857] font-semibold hover:underline">Mot de passe oublié ?</a>
+                  </div>
+                  <input
+                    type="password"
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                    disabled={isBlocked || loading}
+                    placeholder="••••••••"
+                    required
+                    className="w-full bg-[#f2f4f6] border-0 rounded-xl px-4 py-3.5 text-sm focus:ring-2 focus:ring-[#047857]/40 focus:bg-white transition-all placeholder:text-[#767586] outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+                  />
+                </div>
+
+                {/* Gestion animée des erreurs */}
+                <AnimatePresence mode="wait">
+                  {(isBlocked || error) && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      className="text-sm text-red-600 bg-red-50 px-4 py-3 rounded-xl font-medium"
+                    >
+                      {isBlocked ? "Votre compte a été bloqué. Contactez un administrateur." : error}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Bouton de Validation */}
+                <motion.button
+                  whileHover={!(loading || isBlocked) ? { scale: 1.02 } : {}}
+                  whileTap={!(loading || isBlocked) ? { scale: 0.98 } : {}}
+                  type="submit"
+                  disabled={loading || isBlocked}
+                  className="w-full btn-primary-gradient text-white py-4 rounded-2xl font-bold text-sm tracking-wide shadow-lg shadow-emerald-200 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  {loading ? 'Connexion en cours...' : 'Se connecter'}
+                </motion.button>
+              </form>
+
+              <div className="mt-8 text-center">
+                <p className="text-sm text-[#464554]">
+                  Pas encore de compte ?{' '}
+                  <Link to="/register" className="text-[#047857] font-bold hover:underline ml-1">S'inscrire</Link>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Badges de Réassurance Bas de Page */}
+          <div className="flex justify-center gap-10 mt-10 opacity-40">
+            {[
+              { icon: 'verified_user', label: 'CHIFFREMENT SÉCURISÉ' },
+              { icon: 'shield',        label: 'PROTECTION FRAUDE' },
+              { icon: 'architecture',  label: 'ARCHITECTURE PRÉCISE' },
+            ].map(({ icon, label }) => (
+              <div key={label} className="flex items-center gap-2">
+                <span className="material-symbols-outlined text-[#047857]">{icon}</span>
+                <span className="text-[10px] font-bold text-[#464554] tracking-tighter">{label}</span>
+              </div>
+            ))}
           </div>
         </motion.div>
-      </div>
+      </main>
+
+      <Footer />
     </div>
-  </div>
-);
+  );
 }

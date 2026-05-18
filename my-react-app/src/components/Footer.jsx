@@ -31,11 +31,11 @@ function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-primary to-purple-500">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-primary to-[#047857]">
                 <Wrench className="h-5 w-5 text-white" />
               </div>
               <span className="text-xl text-black font-bold text-foreground">
-                trust<span className="text-primary">serv</span>
+                Bayti<span className="text-primary">Care</span>
               </span>
             </Link>
             <p className="text-muted text-sm leading-relaxed mb-6 max-w-sm">
@@ -48,7 +48,7 @@ function Footer() {
               </div>
               <div className="flex items-center gap-3 text-sm text-muted">
                 <Phone className="h-4 w-4" />
-                <span>+213 555 123 456</span>
+                <span>+213799868766</span>
               </div>
               <div className="flex items-center gap-3 text-sm text-muted">
                 <MapPin className="h-4 w-4" />
@@ -101,18 +101,19 @@ function Footer() {
                     to={link.path}
                     className="text-sm text-muted hover:text-primary transition-colors duration-200"
                   >
+
                     {link.name}
                   </Link>
                 </li>
               ))}
-            </ul>
+            </ul> 
           </div>
         </div>
 
         {/* Bottom */}
         <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted">
-            © 2024 TrustServ. Tous droits réservés.
+            © 2026 TrustServ. Tous droits réservés.
           </p>
          
         </div>
