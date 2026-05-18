@@ -1,0 +1,21 @@
+#Dependencies
+node_modules/
+
+#Env files
+.env
+.env.*
+
+#Uploads (fichiers utilisateurs - ne pas versionner)
+Backend/uploads/
+backend/uploads/
+
+#Fichiers parasites
+Backend/cd
+backend-PFE/
+
+#Claude Code memory
+.claude/
+
+#Vidéos et gros fichiers
+Frontend/public/*.mp4
+
